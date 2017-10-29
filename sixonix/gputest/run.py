@@ -5,6 +5,7 @@ import os
 import os.path as path
 import json
 import re
+import sixonix
 import subprocess
 import sys
 
@@ -42,13 +43,8 @@ def run(test, args, env):
     if args.fullscreen:
         cmd.append("/fullscreen")
 
-    with subprocess.Popen(cmd, env=env,
-                          stderr=subprocess.PIPE,
-                          stdout=subprocess.PIPE,
-                          cwd=path.dirname(executable_path)) as proc:
-        out, err = proc.communicate()
-        if proc.returncode != 0:
-            raise RuntimeError(err)
+    out = sixonix.exec(args, cmd, env=env, stdout=subprocess.PIPE,
+                       cwd=path.dirname(executable_path))
 
     # The benchmark gives us both FPS and "points".  It appears that
     # "points" are actually just the number of frames rendered.  Divide by

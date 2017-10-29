@@ -4,6 +4,7 @@
 import os
 import os.path as path
 import re
+import sixonix
 import subprocess
 
 from .. import config
@@ -30,13 +31,7 @@ def run(test, args, env):
         '+vid_fullscreen', str(int(args.fullscreen)),
     ]
 
-    with subprocess.Popen(cmd, env=env,
-                          stderr=open(os.devnull, 'w'),
-                          stdout=subprocess.PIPE,
-                          cwd=base_dir) as proc:
-        out, err = proc.communicate()
-        if proc.returncode != 0:
-            raise RuntimeError(err)
+    out = sixonix.exec(args, cmd, env=env, stdout=subprocess.PIPE, cwd=base_dir)
 
     m = re.search(r'(?P<fps>\d+(\.\d+)?)\s+fps', out.decode('utf-8'))
     return float(m.group('fps'))

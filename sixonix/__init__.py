@@ -3,6 +3,7 @@ import os.path
 import importlib
 import functools
 import argparse
+import subprocess
 import sys
 
 SIXONIX_PATH = os.path.join(os.path.dirname(__file__))
@@ -42,6 +43,32 @@ run_argparse.add_argument('--width', type=int, default=1920,
                           help='screen/window width (default: %(default)s)')
 run_argparse.add_argument('--height', type=int, default=1080,
                           help='screen/window width (default: %(default)s)')
+
+def exec(args, cmd, **kwargs):
+    """A wrapper around subprocess.Popen that adds a little sixonix magic.
+
+    The args parameter should be the result of your command line flags so
+    that we can do extra things here based on that information.  All other
+    parameters are the same as those that are accepted by subprocess.Popen.
+    This function blocks until the process has completed and throws a
+    RuntimeError if the command returned a non-zero exit status.
+
+    The stdout and stderr parameters are given different defaults from
+    subprocess.Popen.  By default, stdout will go to /dev/null and stderr
+    will get captured and included in the thrown exception.  If stdout is
+    set to PIPE by the caller, it's contents will be returned.
+    """
+    kwargs.setdefault('stdout', subprocess.DEVNULL)
+
+    # Pipe stderr so that we can include it in the exception
+    kwargs.setdefault('stderr', subprocess.PIPE)
+    with subprocess.Popen(cmd, **kwargs) as proc:
+        out, err = proc.communicate()
+        if proc.returncode != 0:
+            raise RuntimeError("Benchmark returned non-zero exit status\n" +
+                               err.decode('utf-8'))
+
+    return out
 
 def run(test, args, env = os.environ, install = True):
     suite = test.split(".")[0]

@@ -4,7 +4,7 @@
 import os
 import os.path as path
 import json
-import subprocess
+import sixonix
 import sys
 
 from .. import config
@@ -62,13 +62,9 @@ def run(test, args, env):
     cmd = [executable_path]
     if conf.platform == "linux":
         env_prepend_path(env, "LD_LIBRARY_PATH", conf.benchmark_path)
-    with subprocess.Popen(cmd, env=env,
-                          stderr=subprocess.PIPE,
-                          stdout=open(os.devnull, "w"),
-                          cwd=path.dirname(executable_path)) as proc:
-        _, err = proc.communicate()
-        if proc.returncode != 0:
-            raise RuntimeError(err)
+
+    sixonix.exec(args, cmd, env=env,
+                 cwd=path.dirname(executable_path))
 
     assert os.path.exists(result_path)
     fps = None

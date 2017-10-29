@@ -5,8 +5,8 @@ import os
 import os.path as path
 import glob
 import json
+import sixonix
 import shutil
-import subprocess
 import sys
 
 from .. import config
@@ -48,13 +48,8 @@ def run(test, args, env):
         cmd += ['--ei', '-fullscreen=1']
     else:
         cmd += ['-w', str(args.width), '-h', str(args.height)]
-    with subprocess.Popen(cmd,
-                          stderr=subprocess.PIPE,
-                          stdout=open(os.devnull, 'w'),
-                          env=env) as proc:
-        out, err = proc.communicate()
-        if proc.returncode != 0:
-            raise RuntimeError(err)
+
+    sixonix.exec(args, cmd, env=env)
 
     result = glob.glob(results_dir + '/*/*.json')
     assert len(result) == 1
