@@ -43,6 +43,8 @@ run_argparse.add_argument('--width', type=int, default=1920,
                           help='screen/window width (default: %(default)s)')
 run_argparse.add_argument('--height', type=int, default=1080,
                           help='screen/window width (default: %(default)s)')
+run_argparse.add_argument('--allow-stderr', action='store_true',
+                          help='Let stderr pass through from the benchmark')
 
 def exec(args, cmd, **kwargs):
     """A wrapper around subprocess.Popen that adds a little sixonix magic.
@@ -60,13 +62,19 @@ def exec(args, cmd, **kwargs):
     """
     kwargs.setdefault('stdout', subprocess.DEVNULL)
 
-    # Pipe stderr so that we can include it in the exception
-    kwargs.setdefault('stderr', subprocess.PIPE)
+    if not args.allow_stderr:
+        # Pipe stderr so that we can include it in the exception
+        kwargs.setdefault('stderr', subprocess.PIPE)
+
     with subprocess.Popen(cmd, **kwargs) as proc:
         out, err = proc.communicate()
         if proc.returncode != 0:
-            raise RuntimeError("Benchmark returned non-zero exit status\n" +
-                               err.decode('utf-8'))
+            if args.allow_stderr:
+                err = ''
+            else:
+                err = err.decode('utf-8')
+            raise RuntimeError('Benchmark command failed: ' +
+                               ' '.join(cmd) + '\n' + err)
 
     return out
 
