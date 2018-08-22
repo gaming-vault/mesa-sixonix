@@ -28,6 +28,10 @@ def run(test, args, env):
         'aztec_ruins_vk_normal' : 'vulkan_5_normal',
         'aztec_ruins_vk_high_o' : 'vulkan_5_high_off',
         'aztec_ruins_vk_normal_o' : 'vulkan_5_normal_off',
+        'manhattan' : 'gl_manhattan',
+        'manhattan_o' : 'gl_manhattan_off',
+        'manhattan31' : 'gl_manhattan31',
+        'manhattan31_o' : 'gl_manhattan31_off',
     }
 
     if os.path.exists(results_dir):

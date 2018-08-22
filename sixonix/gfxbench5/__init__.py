@@ -9,4 +9,8 @@ BENCHMARKS = [
     'aztec_ruins_vk_normal',
     'aztec_ruins_vk_high_o',
     'aztec_ruins_vk_normal_o',
+    'manhattan',
+    'manhattan_o',
+    'manhattan31',
+    'manhattan31_o',
 ]
