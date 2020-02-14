@@ -11,6 +11,8 @@ BENCHMARKS = [
     'aztec_ruins_vk_normal_o',
     "manhattan",
     "manhattan_o",
+    "manhattan30",
+    "manhattan30_o",
     "car_chase",
     "car_chase_o",
     "trex",

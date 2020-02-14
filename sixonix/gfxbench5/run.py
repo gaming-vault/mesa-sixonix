@@ -30,6 +30,8 @@ def run(test, args, env):
         'aztec_ruins_vk_normal_o': 'vulkan_5_normal_off',
         'manhattan': 'gl_manhattan31',
         'manhattan_o': 'gl_manhattan31_off',
+        'manhattan30': 'gl_manhattan',
+        'manhattan30_o': 'gl_manhattan_off',
         'car_chase': 'gl_4',
         'car_chase_o': 'gl_4_off',
         'trex': 'gl_trex',
